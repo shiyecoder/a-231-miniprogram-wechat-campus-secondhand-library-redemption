@@ -1,0 +1,9 @@
+.container { padding: 20rpx; background: #f5f5f5; min-height: 100vh; }
+.mark-all { text-align: right; color: #1677ff; font-size: 28rpx; padding: 10rpx 0 20rpx; }
+.notify-card { background: #fff; border-radius: 12rpx; padding: 24rpx; margin-bottom: 20rpx; }
+.notify-card.unread { border-left: 6rpx solid #1677ff; }
+.notify-title { font-size: 30rpx; font-weight: 600; display: flex; align-items: center; }
+.dot { width: 14rpx; height: 14rpx; border-radius: 50%; background: #ff4d4f; margin-right: 10rpx; flex-shrink: 0; }
+.notify-content { font-size: 26rpx; color: #666; margin-top: 12rpx; line-height: 1.6; }
+.notify-time { font-size: 24rpx; color: #999; margin-top: 12rpx; }
+.load-more, .empty-text { text-align: center; color: #999; font-size: 26rpx; padding: 30rpx 0; }

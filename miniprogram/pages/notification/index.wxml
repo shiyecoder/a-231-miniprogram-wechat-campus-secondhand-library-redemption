@@ -1,0 +1,14 @@
+<view class="notify-page container">
+  <view class="mark-all" bindtap="markAll" wx:if="{{notifications.length}}">全部已读</view>
+  <view class="notify-card {{item.isRead === 0 ? 'unread' : ''}}" wx:for="{{notifications}}" wx:key="id" bindtap="markRead" data-id="{{item.id}}">
+    <view class="notify-title">
+      <view class="dot" wx:if="{{item.isRead === 0}}"></view>
+      {{item.title}}
+    </view>
+    <view class="notify-content">{{item.content}}</view>
+    <view class="notify-time">{{formatTime(item.createTime)}}</view>
+  </view>
+  <view class="load-more" wx:if="{{loading}}">加载中...</view>
+  <view class="load-more" wx:if="{{noMore && notifications.length}}">没有更多了</view>
+  <view class="empty-text" wx:if="{{!loading && !notifications.length}}">暂无消息</view>
+</view>

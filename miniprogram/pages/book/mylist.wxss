@@ -1,0 +1,18 @@
+.container { padding: 20rpx; background: #f5f5f5; min-height: 100vh; }
+.book-card { display: flex; background: #fff; border-radius: 16rpx; padding: 20rpx; margin-bottom: 20rpx; }
+.book-cover { width: 160rpx; height: 200rpx; border-radius: 12rpx; background: #f0f0f0; flex-shrink: 0; }
+.book-info { flex: 1; margin-left: 20rpx; display: flex; flex-direction: column; justify-content: space-between; }
+.book-title { font-size: 30rpx; font-weight: 600; color: #1a1a1a; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.book-author { font-size: 26rpx; color: #999; }
+.book-meta { display: flex; align-items: center; justify-content: space-between; }
+.book-price { font-size: 28rpx; color: #1677ff; font-weight: 600; }
+.tag { font-size: 22rpx; padding: 4rpx 12rpx; border-radius: 6rpx; }
+.tag-0 { color: #faad14; background: #fffbe6; }
+.tag-1 { color: #52c41a; background: #f6ffed; }
+.tag-2 { color: #999; background: #f5f5f5; }
+.tag-3 { color: #1677ff; background: #e6f4ff; }
+.tag-4 { color: #ff4d4f; background: #fff2f0; }
+.book-time { font-size: 24rpx; color: #999; }
+.load-more, .empty-text { text-align: center; color: #999; font-size: 26rpx; padding: 30rpx 0; }
+.empty-box { text-align: center; padding: 80rpx 0; }
+.empty-box .btn-primary { width: 300rpx; margin-top: 20rpx; }

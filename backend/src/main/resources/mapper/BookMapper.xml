@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.book.mapper.BookMapper">
+
+    <!-- 条件查询图书列表 -->
+    <select id="findList" resultType="com.campus.book.entity.Book">
+        SELECT b.*, c.category_name, u.nickname as publisher_name, u.college as publisher_college, u.school as publisher_school
+        FROM book b
+        LEFT JOIN book_category c ON b.category_id = c.id
+        LEFT JOIN sys_user u ON b.publisher_id = u.id
+        <where>
+            <if test="title != null and title != ''">
+                AND b.title LIKE CONCAT('%', #{title}, '%')
+            </if>
+            <if test="author != null and author != ''">
+                AND b.author LIKE CONCAT('%', #{author}, '%')
+            </if>
+            <if test="isbn != null and isbn != ''">
+                AND b.isbn LIKE CONCAT('%', #{isbn}, '%')
+            </if>
+            <if test="categoryId != null">
+                AND b.category_id = #{categoryId}
+            </if>
+            <if test="status != null">
+                AND b.status = #{status}
+            </if>
+            <if test="publisherId != null">
+                AND b.publisher_id = #{publisherId}
+            </if>
+            <if test="college != null and college != ''">
+                AND u.college = #{college}
+            </if>
+            <if test="school != null and school != ''">
+                AND u.school = #{school}
+            </if>
+        </where>
+        ORDER BY b.create_time DESC
+    </select>
+
+    <!-- 根据ID查询图书详情 -->
+    <select id="findById" resultType="com.campus.book.entity.Book">
+        SELECT b.*, c.category_name, u.nickname as publisher_name, u2.nickname as reviewer_name
+        FROM book b
+        LEFT JOIN book_category c ON b.category_id = c.id
+        LEFT JOIN sys_user u ON b.publisher_id = u.id
+        LEFT JOIN sys_user u2 ON b.reviewer_id = u2.id
+        WHERE b.id = #{id}
+    </select>
+
+    <!-- 新增图书 -->
+    <insert id="insert" parameterType="com.campus.book.entity.Book" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO book(title, author, isbn, description, condition_desc, images, category_id, publisher_id, status, can_pickup, points_value, original_book_id)
+        VALUES(#{title}, #{author}, #{isbn}, #{description}, #{conditionDesc}, #{images}, #{categoryId}, #{publisherId}, #{status}, #{canPickup}, #{pointsValue}, #{originalBookId})
+    </insert>
+
+    <!-- 更新图书 -->
+    <update id="update" parameterType="com.campus.book.entity.Book">
+        UPDATE book
+        <set>
+            <if test="title != null">title = #{title},</if>
+            <if test="author != null">author = #{author},</if>
+            <if test="isbn != null">isbn = #{isbn},</if>
+            <if test="description != null">description = #{description},</if>
+            <if test="conditionDesc != null">condition_desc = #{conditionDesc},</if>
+            <if test="images != null">images = #{images},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="canPickup != null">can_pickup = #{canPickup},</if>
+            <if test="rejectReason != null">reject_reason = #{rejectReason},</if>
+            <if test="reviewerId != null">reviewer_id = #{reviewerId},</if>
+            <if test="reviewTime != null">review_time = #{reviewTime},</if>
+            <if test="pointsValue != null">points_value = #{pointsValue},</if>
+            <if test="exchangeCount != null">exchange_count = #{exchangeCount},</if>
+            <if test="originalBookId != null">original_book_id = #{originalBookId},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 统计 -->
+    <select id="countTotal" resultType="int">
+        SELECT COUNT(*) FROM book
+    </select>
+
+    <select id="countByStatus" resultType="java.util.Map">
+        SELECT status, COUNT(*) as count FROM book GROUP BY status
+    </select>
+
+    <select id="countByCategory" resultType="java.util.Map">
+        SELECT c.category_name as name, COUNT(b.id) as value
+        FROM book_category c LEFT JOIN book b ON c.id = b.category_id
+        GROUP BY c.id, c.category_name ORDER BY c.sort_order
+    </select>
+
+    <select id="hotBooks" resultType="java.util.Map">
+        SELECT title as name, SUM(exchange_count) as value FROM book
+        WHERE exchange_count > 0 GROUP BY title ORDER BY value DESC LIMIT #{limit}
+    </select>
+
+    <select id="countByMonth" resultType="java.util.Map">
+        SELECT DATE_FORMAT(create_time, '%Y-%m') as month, COUNT(*) as count
+        FROM book GROUP BY DATE_FORMAT(create_time, '%Y-%m') ORDER BY month
+    </select>
+</mapper>

@@ -1,0 +1,34 @@
+.detail-page { padding-bottom: 140rpx; background: #f7f8fa; }
+.status-banner { text-align: center; padding: 40rpx; font-size: 36rpx; font-weight: 600; color: #0aba70; background: #e6f7ef; display: flex; align-items: center; justify-content: center; }
+.status-banner.status-0 { color: #faad14; background: #fffbe6; }
+.status-banner.status-1 { color: #0aba70; background: #e6f7ef; }
+.status-banner.status-2 { color: #52c41a; background: #f0f9eb; }
+.status-banner.status-3 { color: #999; background: #f5f5f5; }
+.status-banner.status-4 { color: #ff4d4f; background: #fef0f0; }
+.book-row { display: flex; padding-bottom: 20rpx; margin-bottom: 16rpx; border-bottom: 1rpx solid #f0f0f0; }
+.book-cover { width: 120rpx; height: 160rpx; border-radius: 8rpx; background: #f5f5f5; flex-shrink: 0; margin-right: 20rpx; }
+.book-info { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+.book-title { font-size: 30rpx; font-weight: 600; color: #1a1a1a; margin-bottom: 10rpx; }
+.book-points { font-size: 32rpx; color: #0aba70; font-weight: 700; }
+.card { background: #fff; margin: 20rpx 24rpx; border-radius: 16rpx; padding: 24rpx; box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.03); }
+.card-title { font-size: 30rpx; font-weight: 600; color: #1a1a1a; margin-bottom: 16rpx; padding-bottom: 12rpx; border-bottom: 1rpx solid #f0f0f0; }
+.info-row { display: flex; justify-content: space-between; padding: 16rpx 0; border-bottom: 1rpx solid #f9f9f9; font-size: 28rpx; }
+.info-row:last-child { border-bottom: none; }
+.label { color: #999; flex-shrink: 0; }
+.price { color: #0aba70; font-weight: 600; }
+.danger { color: #ff4d4f; }
+.link { color: #0aba70; }
+.log-item { padding: 16rpx 0; border-bottom: 1rpx solid #f9f9f9; }
+.log-item:last-child { border-bottom: none; }
+.log-header { display: flex; justify-content: space-between; }
+.log-op { font-size: 28rpx; color: #0aba70; font-weight: 500; }
+.log-time { font-size: 24rpx; color: #999; }
+.log-detail { font-size: 26rpx; color: #666; margin-top: 6rpx; }
+.bottom-bar { position: fixed; bottom: 0; left: 0; right: 0; padding: 20rpx 30rpx; background: #fff; display: flex; gap: 16rpx; box-shadow: 0 -2rpx 10rpx rgba(0,0,0,0.06); }
+.bottom-bar button { flex: 1; height: 88rpx; display: flex; align-items: center; justify-content: center; font-size: 30rpx; border-radius: 12rpx; margin: 0; font-weight: 500; }
+.bottom-bar button::after { border: none; }
+.approve-btn { background: #0aba70; color: #fff; }
+.reject-btn { background: #fef0f0; color: #ff4d4f; border: 1rpx solid #ff4d4f; }
+.complete-btn { background: #52c41a; color: #fff; }
+.cancel-btn { background: #fef0f0; color: #ff4d4f; border: 1rpx solid #ff4d4f; }
+.empty-text { text-align: center; color: #999; padding: 60rpx; }

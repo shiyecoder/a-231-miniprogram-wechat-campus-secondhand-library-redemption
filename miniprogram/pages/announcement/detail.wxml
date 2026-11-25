@@ -1,0 +1,12 @@
+<wxs src="../../utils/format.wxs" module="fmt" />
+<view class="detail-page" wx:if="{{ann}}">
+  <view class="detail-card">
+    <view class="detail-title">{{ann.title}}</view>
+    <view class="detail-meta">
+      <text class="meta-time">{{fmt.formatTime(ann.createTime)}}</text>
+      <text class="meta-author" wx:if="{{ann.publisherName}}">{{ann.publisherName}}</text>
+    </view>
+    <view class="detail-content">{{ann.content}}</view>
+  </view>
+</view>
+<view class="empty-text" wx:if="{{!loading && !ann}}">公告不存在</view>

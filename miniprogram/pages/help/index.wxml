@@ -1,0 +1,11 @@
+<view class="help-page container">
+  <view class="help-card" wx:for="{{articles}}" wx:key="id" bindtap="toggleArticle" data-idx="{{index}}">
+    <view class="help-title">
+      <text>{{item.title}}</text>
+      <text class="arrow {{item.open ? 'open' : ''}}">›</text>
+    </view>
+    <view class="help-content" wx:if="{{item.open}}">{{item.content}}</view>
+  </view>
+  <view class="loading-text" wx:if="{{loading}}">加载中...</view>
+  <view class="empty-text" wx:if="{{!loading && !articles.length}}">暂无帮助文章</view>
+</view>

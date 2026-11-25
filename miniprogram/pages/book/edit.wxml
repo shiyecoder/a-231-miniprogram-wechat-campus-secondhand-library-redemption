@@ -1,0 +1,54 @@
+<view class="publish-page container">
+  <view class="card">
+    <view class="form-item">
+      <text class="form-label">书名 *</text>
+      <input class="form-input" placeholder="请输入书名" data-field="title" value="{{form.title}}" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">作者 *</text>
+      <input class="form-input" placeholder="请输入作者" data-field="author" value="{{form.author}}" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">ISBN</text>
+      <input class="form-input" placeholder="ISBN（选填）" data-field="isbn" value="{{form.isbn}}" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">出版社</text>
+      <input class="form-input" placeholder="出版社（选填）" data-field="publisher" value="{{form.publisher}}" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">分类 *</text>
+      <picker range="{{categories}}" range-key="categoryName" value="{{categoryIndex}}" bindchange="onCategoryChange">
+        <view class="form-input picker-input">{{categoryIndex >= 0 ? categories[categoryIndex].categoryName : '请选择分类'}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">积分价格 *</text>
+      <input class="form-input" placeholder="所需积分" type="number" data-field="pointsValue" value="{{form.pointsValue}}" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">成色</text>
+      <picker range="{{['全新','九成新','八成新','七成新','六成新以下']}}" bindchange="onConditionChange">
+        <view class="form-input picker-input">{{form.conditionDesc}}</view>
+      </picker>
+    </view>
+    <view class="form-item">
+      <text class="form-label">封面图片</text>
+      <view class="cover-upload" bindtap="chooseCover">
+        <image wx:if="{{coverUrl}}" src="{{coverUrl}}" mode="aspectFill" class="cover-preview" />
+        <view wx:else class="upload-placeholder">
+          <text>+ 上传封面</text>
+        </view>
+      </view>
+    </view>
+    <view class="form-item">
+      <text class="form-label">描述</text>
+      <textarea class="form-textarea" placeholder="图书描述（选填）" data-field="description" value="{{form.description}}" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">可线下自提</text>
+      <switch checked="{{form.canPickup === 1}}" bindchange="onPickupChange" color="#0aba70" />
+    </view>
+  </view>
+  <button class="btn-primary" bindtap="handleSave" loading="{{loading}}">保存修改</button>
+</view>

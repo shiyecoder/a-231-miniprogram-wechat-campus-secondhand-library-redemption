@@ -1,0 +1,22 @@
+<wxs src="../../utils/image.wxs" module="img" />
+<wxs src="../../utils/format.wxs" module="fmt" />
+<view class="mylist-page container">
+  <view class="book-card" wx:for="{{books}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+    <image src="{{img.coverUrl(uploadsUrl, item.images)}}" mode="aspectFill" class="book-cover" />
+    <view class="book-info">
+      <view class="book-title">{{item.title}}</view>
+      <view class="book-author">{{item.author}}</view>
+      <view class="book-meta">
+        <text class="book-price">{{item.pointsValue}} 积分</text>
+        <text class="tag tag-{{item.status}}">{{fmt.bookStatusText(item.status)}}</text>
+      </view>
+      <view class="book-time">{{fmt.formatTime(item.createTime)}}</view>
+    </view>
+  </view>
+  <view class="load-more" wx:if="{{loading}}">加载中...</view>
+  <view class="load-more" wx:if="{{noMore && books.length}}">没有更多了</view>
+  <view class="empty-box" wx:if="{{!loading && !books.length}}">
+    <view class="empty-text">暂无发布的图书</view>
+    <button class="btn-primary" bindtap="goPublish">去发布</button>
+  </view>
+</view>

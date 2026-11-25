@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.book.mapper.PointsRecordMapper">
+
+    <select id="findList" resultType="com.campus.book.entity.PointsRecord">
+        SELECT pr.*, u.username, u.nickname
+        FROM points_record pr
+        LEFT JOIN sys_user u ON pr.user_id = u.id
+        <where>
+            <if test="userId != null">AND pr.user_id = #{userId}</if>
+            <if test="type != null">AND pr.type = #{type}</if>
+        </where>
+        ORDER BY pr.create_time DESC
+    </select>
+
+    <insert id="insert" parameterType="com.campus.book.entity.PointsRecord">
+        INSERT INTO points_record(user_id, points, type, source, description)
+        VALUES(#{userId}, #{points}, #{type}, #{source}, #{description})
+    </insert>
+
+    <select id="countByMonth" resultType="java.util.Map">
+        SELECT DATE_FORMAT(create_time, '%Y-%m') as month,
+               SUM(CASE WHEN points > 0 THEN points ELSE 0 END) as income,
+               SUM(CASE WHEN points &lt; 0 THEN ABS(points) ELSE 0 END) as expense
+        FROM points_record
+        GROUP BY DATE_FORMAT(create_time, '%Y-%m')
+        ORDER BY month
+    </select>
+
+    <select id="countTodayPoints" resultType="int">
+        SELECT COALESCE(SUM(points), 0) FROM points_record
+        WHERE user_id = #{userId} AND type = #{type}
+        AND DATE(create_time) = CURDATE()
+    </select>
+</mapper>

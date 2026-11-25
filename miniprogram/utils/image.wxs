@@ -1,0 +1,57 @@
+/**
+ * WXS 图片URL处理工具
+ * 在 wxml 中通过 <wxs src="../../utils/image.wxs" module="img" /> 引入
+ * 注意：WXS 不支持 try-catch / JSON.parse，需用字符串操作
+ */
+
+/**
+ * 从images字段提取第一张图片路径（兼容JSON数组和单路径）
+ */
+function firstImage(images) {
+  if (!images || images === '[]' || images === '""') return ''
+  var s = images
+  // 如果是JSON数组格式 ["xxx","yyy"]
+  if (s.charAt(0) === '[') {
+    s = s.substring(1, s.length - 1) // 去掉 [ ]
+    if (!s) return ''
+    // 取第一个逗号前的部分
+    var idx = s.indexOf(',')
+    if (idx > -1) s = s.substring(0, idx)
+    // 去掉两端引号
+    if (s.charAt(0) === '"') s = s.substring(1)
+    if (s.length && s.charAt(s.length - 1) === '"') s = s.substring(0, s.length - 1)
+    if (!s) return ''
+  }
+  // 兼容旧数据带/uploads/前缀
+  if (s.indexOf('/uploads/') === 0) return s.substring(9)
+  return s
+}
+
+/**
+ * 构造完整图片URL
+ * @param {string} baseUrl - 如 'http://localhost:8081/uploads/'
+ * @param {string} path - 如 'book/xxx.jpg' 或 '/uploads/book/xxx.jpg'
+ */
+function fullUrl(baseUrl, path) {
+  if (!path || path === '[]' || path === '""') return ''
+  // 如果已经是完整URL直接返回
+  if (path.indexOf('http') === 0) return path
+  // 去掉可能存在的/uploads/前缀
+  if (path.indexOf('/uploads/') === 0) path = path.substring(9)
+  return baseUrl + path
+}
+
+/**
+ * 从images字段获取完整封面URL
+ */
+function coverUrl(baseUrl, images) {
+  var p = firstImage(images)
+  if (!p) return ''
+  return baseUrl + p
+}
+
+module.exports = {
+  firstImage: firstImage,
+  fullUrl: fullUrl,
+  coverUrl: coverUrl
+}

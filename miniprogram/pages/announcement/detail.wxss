@@ -1,0 +1,8 @@
+.detail-page { padding: 24rpx; background: #f7f8fa; min-height: 100vh; }
+.detail-card { background: #fff; border-radius: 16rpx; padding: 36rpx 30rpx; box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.03); }
+.detail-title { font-size: 36rpx; font-weight: 600; color: #1a1a1a; line-height: 1.5; margin-bottom: 20rpx; }
+.detail-meta { display: flex; align-items: center; gap: 20rpx; padding-bottom: 24rpx; border-bottom: 1rpx solid #f0f0f0; margin-bottom: 28rpx; }
+.meta-time { font-size: 24rpx; color: #999; }
+.meta-author { font-size: 24rpx; color: #0aba70; }
+.detail-content { font-size: 30rpx; color: #333; line-height: 1.8; white-space: pre-wrap; word-break: break-all; }
+.empty-text { text-align: center; color: #999; padding: 120rpx 0; font-size: 28rpx; }

@@ -1,0 +1,105 @@
+<wxs src="../../utils/image.wxs" module="img" />
+<wxs src="../../utils/format.wxs" module="fmt" />
+<view class="index-page">
+  <!-- 轮播图 -->
+  <swiper class="banner-swiper" autoplay circular indicator-dots indicator-color="rgba(255,255,255,0.5)" indicator-active-color="#fff">
+    <swiper-item wx:for="{{banners}}" wx:key="id">
+      <image src="{{img.fullUrl(uploadsUrl, item.imageUrl)}}" mode="aspectFill" class="banner-img" />
+    </swiper-item>
+  </swiper>
+
+  <!-- 公告 -->
+  <view class="announcement-bar" wx:if="{{announcements.length}}">
+    <view class="ann-icon">公告</view>
+    <swiper class="ann-swiper" autoplay vertical circular>
+      <swiper-item wx:for="{{announcements}}" wx:key="id">
+        <view class="ann-text" bindtap="goAnnDetail" data-id="{{item.id}}">{{item.title}}</view>
+      </swiper-item>
+    </swiper>
+  </view>
+
+  <!-- 推荐图书 -->
+  <view class="section" wx:if="{{recommendBooks.length}}">
+    <view class="section-header">
+      <view class="section-mark"></view>
+      <text class="section-title">推荐图书</text>
+    </view>
+    <scroll-view scroll-x class="book-scroll">
+      <view class="book-scroll-item" wx:for="{{recommendBooks}}" wx:key="id" bindtap="goBookDetail" data-id="{{item.bookId}}">
+        <image src="{{img.coverUrl(uploadsUrl, item.bookImages)}}" mode="aspectFill" class="book-cover-sm" />
+        <view class="book-title-sm">{{item.bookTitle}}</view>
+        <view class="book-author-sm">{{item.bookAuthor}}</view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 积分活动 -->
+  <view class="section" wx:if="{{activities.length}}">
+    <view class="section-header">
+      <view class="section-mark"></view>
+      <text class="section-title">积分活动</text>
+    </view>
+    <view class="activity-list">
+      <view class="activity-card" wx:for="{{activities}}" wx:key="id">
+        <view class="activity-body">
+          <view class="activity-name">{{item.title}}</view>
+          <view class="activity-desc">{{item.description}}</view>
+          <view class="activity-meta">
+            <view class="activity-time">{{fmt.formatTime(item.startTime)}} ~ {{fmt.formatTime(item.endTime)}}</view>
+            <view class="activity-reward" wx:if="{{item.rewardPoints > 0}}">奖励 {{item.rewardPoints}} 积分</view>
+          </view>
+        </view>
+        <view class="activity-action">
+          <view class="activity-btn joined" wx:if="{{joinedMap[item.id]}}">已报名</view>
+          <view class="activity-btn" wx:elif="{{item.status === 1}}" bindtap="joinActivity" data-id="{{item.id}}" data-title="{{item.title}}">报名参与</view>
+          <view class="activity-btn disabled" wx:else>已结束</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 热门图书 -->
+  <view class="section" wx:if="{{hotBooks.length}}">
+    <view class="section-header">
+      <view class="section-mark"></view>
+      <text class="section-title">热门图书</text>
+    </view>
+    <view class="book-grid">
+      <view class="book-card" wx:for="{{hotBooks}}" wx:key="id" bindtap="goBookDetail" data-id="{{item.id}}">
+        <image src="{{img.coverUrl(uploadsUrl, item.images)}}" mode="aspectFill" class="book-cover" />
+        <view class="book-info">
+          <view class="book-title">{{item.title}}</view>
+          <view class="book-author">{{item.author}}</view>
+          <view class="book-bottom">
+            <text class="book-price">{{item.pointsValue}} 积分</text>
+            <text class="pickup-tag" wx:if="{{item.canPickup === 1}}">可自提</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 最新上架 -->
+  <view class="section">
+    <view class="section-header">
+      <view class="section-mark"></view>
+      <text class="section-title">最新上架</text>
+      <text class="section-more" bindtap="goBookList">查看更多</text>
+    </view>
+    <view class="book-grid">
+      <view class="book-card" wx:for="{{latestBooks}}" wx:key="id" bindtap="goBookDetail" data-id="{{item.id}}">
+        <image src="{{img.coverUrl(uploadsUrl, item.images)}}" mode="aspectFill" class="book-cover" />
+        <view class="book-info">
+          <view class="book-title">{{item.title}}</view>
+          <view class="book-author">{{item.author}}</view>
+          <view class="book-bottom">
+            <text class="book-price">{{item.pointsValue}} 积分</text>
+            <text class="pickup-tag" wx:if="{{item.canPickup === 1}}">可自提</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-text" wx:if="{{!loading && !latestBooks.length && !recommendBooks.length}}">暂无数据</view>
+</view>

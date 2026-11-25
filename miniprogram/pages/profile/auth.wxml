@@ -1,0 +1,31 @@
+<view class="auth-page container">
+  <view class="status-tip tip-success" wx:if="{{authStatus === 1}}">认证已通过，如需修改请重新提交</view>
+  <view class="status-tip tip-warning" wx:if="{{authStatus === 0}}">认证审核中，请耐心等待</view>
+
+  <view class="card" wx:if="{{authStatus !== 0}}">
+    <view class="form-item">
+      <text class="form-label">真实姓名 *</text>
+      <input class="form-input" placeholder="请输入真实姓名" value="{{form.realName}}" data-field="realName" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">学号 *</text>
+      <input class="form-input" placeholder="请输入学号" value="{{form.studentId}}" data-field="studentId" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">学校 *</text>
+      <input class="form-input" placeholder="请输入学校名称（如：XX大学）" value="{{form.school}}" data-field="school" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">学院 *</text>
+      <input class="form-input" placeholder="请输入学院" value="{{form.college}}" data-field="college" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">学生证照片</text>
+      <view class="card-upload" bindtap="chooseCard">
+        <image wx:if="{{cardUrl}}" src="{{cardUrl}}" mode="aspectFill" class="card-preview" />
+        <view wx:else class="upload-placeholder">+ 上传学生证</view>
+      </view>
+    </view>
+    <button class="btn-primary" bindtap="handleSubmit" loading="{{loading}}">{{authStatus === 1 ? '修改认证信息' : '提交认证'}}</button>
+  </view>
+</view>

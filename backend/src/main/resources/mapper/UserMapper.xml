@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.book.mapper.UserMapper">
+
+    <!-- 根据用户名查询 -->
+    <select id="findByUsername" resultType="com.campus.book.entity.SysUser">
+        SELECT * FROM sys_user WHERE username = #{username}
+    </select>
+
+    <!-- 根据ID查询 -->
+    <select id="findById" resultType="com.campus.book.entity.SysUser">
+        SELECT u.*, r.role_name, r.id as role_id
+        FROM sys_user u
+        LEFT JOIN sys_user_role ur ON u.id = ur.user_id
+        LEFT JOIN sys_role r ON ur.role_id = r.id
+        WHERE u.id = #{id}
+    </select>
+
+    <!-- 条件查询用户列表 -->
+    <select id="findList" resultType="com.campus.book.entity.SysUser">
+        SELECT u.*, r.role_name, r.id as role_id
+        FROM sys_user u
+        LEFT JOIN sys_user_role ur ON u.id = ur.user_id
+        LEFT JOIN sys_role r ON ur.role_id = r.id
+        <where>
+            <if test="username != null and username != ''">
+                AND u.username LIKE CONCAT('%', #{username}, '%')
+            </if>
+            <if test="nickname != null and nickname != ''">
+                AND u.nickname LIKE CONCAT('%', #{nickname}, '%')
+            </if>
+            <if test="authStatus != null">
+                AND u.auth_status = #{authStatus}
+            </if>
+            <if test="status != null">
+                AND u.status = #{status}
+            </if>
+            <if test="userType != null">
+                AND u.user_type = #{userType}
+            </if>
+        </where>
+        ORDER BY u.create_time DESC
+    </select>
+
+    <!-- 新增用户 -->
+    <insert id="insert" parameterType="com.campus.book.entity.SysUser" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_user(username, password, nickname, avatar, phone, email, gender, student_id, college, school, credit_level, points, status, user_type, auth_status)
+        VALUES(#{username}, #{password}, #{nickname}, #{avatar}, #{phone}, #{email}, #{gender}, #{studentId}, #{college}, #{school}, #{creditLevel}, #{points}, #{status}, #{userType}, #{authStatus})
+    </insert>
+
+    <!-- 更新用户 -->
+    <update id="update" parameterType="com.campus.book.entity.SysUser">
+        UPDATE sys_user
+        <set>
+            <if test="nickname != null">nickname = #{nickname},</if>
+            <if test="avatar != null">avatar = #{avatar},</if>
+            <if test="phone != null">phone = #{phone},</if>
+            <if test="email != null">email = #{email},</if>
+            <if test="gender != null">gender = #{gender},</if>
+            <if test="password != null">password = #{password},</if>
+            <if test="studentId != null">student_id = #{studentId},</if>
+            <if test="college != null">college = #{college},</if>
+            <if test="school != null">school = #{school},</if>
+            <if test="creditLevel != null">credit_level = #{creditLevel},</if>
+            <if test="points != null">points = #{points},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="authStatus != null">auth_status = #{authStatus},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <!-- 更新积分 -->
+    <update id="updatePoints">
+        UPDATE sys_user SET points = points + #{points} WHERE id = #{id}
+    </update>
+
+    <!-- 统计用户总数 -->
+    <select id="countTotal" resultType="int">
+        SELECT COUNT(*) FROM sys_user WHERE user_type = 1
+    </select>
+
+    <!-- 统计已认证用户数 -->
+    <select id="countAuthenticated" resultType="int">
+        SELECT COUNT(*) FROM sys_user WHERE user_type = 1 AND auth_status = 2
+    </select>
+
+    <!-- 按月统计新增用户 -->
+    <select id="countByMonth" resultType="java.util.Map">
+        SELECT DATE_FORMAT(create_time, '%Y-%m') as month, COUNT(*) as count
+        FROM sys_user WHERE user_type = 1
+        GROUP BY DATE_FORMAT(create_time, '%Y-%m')
+        ORDER BY month
+    </select>
+</mapper>

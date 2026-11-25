@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.campus.book.mapper.CampusAuthMapper">
+
+    <select id="findList" resultType="com.campus.book.entity.CampusAuth">
+        SELECT ca.*, u.username, u.nickname, u2.nickname as reviewer_name
+        FROM campus_auth ca
+        LEFT JOIN sys_user u ON ca.user_id = u.id
+        LEFT JOIN sys_user u2 ON ca.reviewer_id = u2.id
+        <where>
+            <if test="status != null">AND ca.status = #{status}</if>
+            <if test="college != null and college != ''">AND ca.college LIKE CONCAT('%', #{college}, '%')</if>
+            <if test="realName != null and realName != ''">AND ca.real_name LIKE CONCAT('%', #{realName}, '%')</if>
+        </where>
+        ORDER BY ca.create_time DESC
+    </select>
+
+    <select id="findById" resultType="com.campus.book.entity.CampusAuth">
+        SELECT ca.*, u.username, u.nickname, u2.nickname as reviewer_name
+        FROM campus_auth ca
+        LEFT JOIN sys_user u ON ca.user_id = u.id
+        LEFT JOIN sys_user u2 ON ca.reviewer_id = u2.id
+        WHERE ca.id = #{id}
+    </select>
+
+    <select id="findByUserId" resultType="com.campus.book.entity.CampusAuth">
+        SELECT * FROM campus_auth WHERE user_id = #{userId} ORDER BY create_time DESC LIMIT 1
+    </select>
+
+    <insert id="insert" parameterType="com.campus.book.entity.CampusAuth" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO campus_auth(user_id, real_name, student_id, college, school, card_image, status)
+        VALUES(#{userId}, #{realName}, #{studentId}, #{college}, #{school}, #{cardImage}, #{status})
+    </insert>
+
+    <update id="update" parameterType="com.campus.book.entity.CampusAuth">
+        UPDATE campus_auth
+        <set>
+            <if test="realName != null">real_name = #{realName},</if>
+            <if test="studentId != null">student_id = #{studentId},</if>
+            <if test="school != null">school = #{school},</if>
+            <if test="college != null">college = #{college},</if>
+            <if test="cardImage != null">card_image = #{cardImage},</if>
+            <if test="status != null">status = #{status},</if>
+            <if test="rejectReason != null">reject_reason = #{rejectReason},</if>
+            <if test="reviewerId != null">reviewer_id = #{reviewerId},</if>
+            <if test="reviewTime != null">review_time = #{reviewTime},</if>
+        </set>
+        WHERE id = #{id}
+    </update>
+
+    <select id="countStats" resultType="java.util.Map">
+        SELECT
+            COUNT(*) as total,
+            SUM(CASE WHEN status = 0 THEN 1 ELSE 0 END) as pending,
+            SUM(CASE WHEN status = 1 THEN 1 ELSE 0 END) as passed,
+            SUM(CASE WHEN status = 2 THEN 1 ELSE 0 END) as rejected
+        FROM campus_auth
+    </select>
+</mapper>

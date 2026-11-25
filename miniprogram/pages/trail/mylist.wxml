@@ -1,0 +1,23 @@
+<wxs src="../../utils/format.wxs" module="fmt" />
+<wxs src="../../utils/image.wxs" module="img" />
+<view class="trail-page">
+  <view class="trail-card" wx:for="{{trailGroups}}" wx:key="bookId" bindtap="goBookDetail" data-id="{{item.bookId}}">
+    <view class="trail-header">
+      <image class="trail-cover" src="{{img.coverUrl(uploadsUrl, item.bookImages)}}" mode="aspectFill" />
+      <view class="trail-book-info">
+        <view class="trail-book-title">{{item.bookTitle || '未知图书'}}</view>
+        <view class="trail-book-count">流转 {{item.records.length}} 次</view>
+      </view>
+    </view>
+    <view class="trail-timeline">
+      <view class="tl-item" wx:for="{{item.records}}" wx:for-item="rec" wx:key="id">
+        <view class="tl-node {{rec.isSender ? 'tl-out' : 'tl-in'}}">{{rec.isSender ? '出' : '入'}}</view>
+        <view class="tl-body">
+          <view class="tl-flow">{{rec.fromUsername}} → {{rec.toUsername}}</view>
+          <view class="tl-time">{{fmt.formatTime(rec.exchangeTime)}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view class="empty-text" wx:if="{{!loading && !trailGroups.length}}">暂无漂流记录</view>
+</view>

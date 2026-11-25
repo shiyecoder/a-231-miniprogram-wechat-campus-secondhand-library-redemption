@@ -1,0 +1,52 @@
+/**
+ * WXS 格式化工具
+ * 用法: <wxs src="../../utils/format.wxs" module="fmt" />
+ */
+
+/**
+ * 格式化时间字符串
+ */
+function formatTime(dateStr) {
+  if (!dateStr) return ''
+  var d = getDate(dateStr)
+  var y = d.getFullYear()
+  var m = d.getMonth() + 1
+  var day = d.getDate()
+  var h = d.getHours()
+  var min = d.getMinutes()
+  m = m < 10 ? '0' + m : '' + m
+  day = day < 10 ? '0' + day : '' + day
+  h = h < 10 ? '0' + h : '' + h
+  min = min < 10 ? '0' + min : '' + min
+  return y + '-' + m + '-' + day + ' ' + h + ':' + min
+}
+
+/**
+ * 订单状态文本
+ */
+function orderStatusText(s) {
+  if (s === 0) return '申请中'
+  if (s === 1) return '待自提'
+  if (s === 2) return '已完成'
+  if (s === 3) return '已取消'
+  if (s === 4) return '已拒绝'
+  return '未知'
+}
+
+/**
+ * 图书状态文本
+ */
+function bookStatusText(s) {
+  if (s === 0) return '待审核'
+  if (s === 1) return '已上架'
+  if (s === 2) return '已下架'
+  if (s === 3) return '已兑换'
+  if (s === 4) return '审核拒绝'
+  return '未知'
+}
+
+module.exports = {
+  formatTime: formatTime,
+  orderStatusText: orderStatusText,
+  bookStatusText: bookStatusText
+}

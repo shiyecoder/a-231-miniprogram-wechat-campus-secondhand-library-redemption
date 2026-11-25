@@ -1,0 +1,29 @@
+<view class="reset-page">
+  <view class="header-bg">
+    <view class="header-icon">
+      <view class="logo-circle"></view>
+    </view>
+    <view class="header-title">重置密码</view>
+    <view class="header-desc">通过用户名和手机号验证身份</view>
+  </view>
+
+  <view class="form-card">
+    <view class="input-item">
+      <view class="input-icon-label">身份</view>
+      <input class="input-field" placeholder="请输入用户名" placeholder-class="placeholder" data-field="username" bindinput="onInput" />
+    </view>
+    <view class="input-item">
+      <view class="input-icon-label">手机</view>
+      <input class="input-field" placeholder="请输入注册时的手机号" placeholder-class="placeholder" type="number" data-field="phone" bindinput="onInput" />
+    </view>
+    <view class="input-item">
+      <view class="input-icon-label">新密码</view>
+      <input class="input-field" placeholder="请输入新密码（至少6位）" placeholder-class="placeholder" password data-field="newPassword" bindinput="onInput" />
+    </view>
+    <view class="input-item">
+      <view class="input-icon-label">确认密码</view>
+      <input class="input-field" placeholder="请再次输入新密码" placeholder-class="placeholder" password data-field="confirmPassword" bindinput="onInput" />
+    </view>
+    <button class="btn-reset" bindtap="handleReset" loading="{{loading}}">确认重置</button>
+  </view>
+</view>

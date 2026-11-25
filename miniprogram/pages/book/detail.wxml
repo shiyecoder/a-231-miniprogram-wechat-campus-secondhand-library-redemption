@@ -1,0 +1,65 @@
+<wxs src="../../utils/image.wxs" module="img" />
+<wxs src="../../utils/format.wxs" module="fmt" />
+<view class="detail-page" wx:if="{{book}}">
+  <image src="{{img.coverUrl(uploadsUrl, book.images)}}" mode="aspectFit" class="cover-img" />
+  <view class="detail-card">
+    <view class="detail-title">{{book.title}}</view>
+    <view class="detail-price">{{book.pointsValue}} 积分</view>
+    <view class="tag-row">
+      <view class="tag tag-pickup" wx:if="{{book.canPickup === 1}}">可线下自提</view>
+      <view class="tag tag-category" wx:if="{{book.categoryName}}">{{book.categoryName}}</view>
+    </view>
+    <view class="info-row"><text class="label">作者：</text><text>{{book.author}}</text></view>
+    <view class="info-row"><text class="label">出版社：</text><text>{{book.publisher || '-'}}</text></view>
+    <view class="info-row"><text class="label">ISBN：</text><text>{{book.isbn || '-'}}</text></view>
+    <view class="info-row"><text class="label">成色：</text><text>{{book.conditionDesc}}</text></view>
+    <view class="info-row"><text class="label">发布者：</text><text>{{book.publisherName}}</text></view>
+    <view class="info-row"><text class="label">兑换次数：</text><text>{{trails.length || book.exchangeCount || 0}}</text></view>
+    <view class="info-row" wx:if="{{book.description}}"><text class="label">描述：</text><text>{{book.description}}</text></view>
+  </view>
+
+  <!-- 漂流轨迹 -->
+  <view class="detail-card trail-card">
+    <view class="card-title">漂流轨迹</view>
+    <view class="trail-list">
+      <!-- 起点：发布上架 -->
+      <view class="trail-item trail-origin">
+        <view class="trail-node node-origin">起</view>
+        <view class="trail-content">
+          <view class="trail-flow">{{book.publisherName}} 发布上架</view>
+          <view class="trail-time">{{fmt.formatTime(book.createTime)}}</view>
+        </view>
+      </view>
+      <!-- 流转记录 -->
+      <view class="trail-item" wx:for="{{trails}}" wx:key="id">
+        <view class="trail-node">{{index + 1}}</view>
+        <view class="trail-content">
+          <view class="trail-flow">{{item.fromUsername}} → {{item.toUsername}}</view>
+          <view class="trail-time">{{fmt.formatTime(item.exchangeTime)}}</view>
+        </view>
+      </view>
+      <!-- 终点：当前持有 -->
+      <view class="trail-item trail-current" wx:if="{{trails.length}}">
+        <view class="trail-node node-current">今</view>
+        <view class="trail-content">
+          <view class="trail-flow">当前持有者：{{trails[trails.length - 1].toUsername}}</view>
+        </view>
+      </view>
+    </view>
+    <view class="trail-empty" wx:if="{{!trails.length}}">
+      <text>暂无流转记录，等待第一次兑换</text>
+    </view>
+  </view>
+
+  <view class="bottom-bar" wx:if="{{book.status === 1 && !isOwner}}">
+    <button class="btn-share" open-type="share">分享得积分</button>
+    <button class="btn-primary exchange-btn" bindtap="handleExchange">立即兑换</button>
+  </view>
+
+  <!-- 自己的书：编辑 / 下架删除 -->
+  <view class="bottom-bar" wx:if="{{isOwner && (book.status === 0 || book.status === 1 || book.status === 4)}}">
+    <button class="btn-edit" bindtap="goEdit">编辑</button>
+    <button class="btn-delete" bindtap="handleDelete">删除</button>
+  </view>
+</view>
+<view class="empty-text" wx:if="{{!loading && !book}}">图书不存在</view>

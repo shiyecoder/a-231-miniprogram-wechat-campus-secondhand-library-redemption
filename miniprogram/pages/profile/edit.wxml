@@ -1,0 +1,18 @@
+<view class="edit-page container">
+  <view class="card">
+    <view class="avatar-row" bindtap="chooseAvatar">
+      <text>头像</text>
+      <image class="avatar-sm" src="{{avatarUrl}}" mode="aspectFill" wx:if="{{avatarUrl}}" />
+      <view class="avatar-placeholder-sm" wx:else>+</view>
+    </view>
+    <view class="form-item">
+      <text class="form-label">昵称</text>
+      <input class="form-input" value="{{form.nickname}}" data-field="nickname" bindinput="onInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">手机号</text>
+      <input class="form-input" value="{{form.phone}}" data-field="phone" type="number" bindinput="onInput" />
+    </view>
+  </view>
+  <button class="btn-primary" bindtap="handleSave">保存</button>
+</view>

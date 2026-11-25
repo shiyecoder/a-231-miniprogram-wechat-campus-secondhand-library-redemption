@@ -1,0 +1,14 @@
+<view class="points-page container">
+  <view class="record-card" wx:for="{{records}}" wx:key="id">
+    <view class="record-left">
+      <view class="record-desc">{{item.description}}</view>
+      <view class="record-time">{{formatTime(item.createTime)}}</view>
+    </view>
+    <view class="record-points {{item.points > 0 ? 'earn' : 'spend'}}">
+      {{item.points > 0 ? '+' : ''}}{{item.points}}
+    </view>
+  </view>
+  <view class="load-more" wx:if="{{loading}}">加载中...</view>
+  <view class="load-more" wx:if="{{noMore && records.length}}">没有更多了</view>
+  <view class="empty-text" wx:if="{{!loading && !records.length}}">暂无积分记录</view>
+</view>

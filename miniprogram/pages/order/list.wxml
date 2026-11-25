@@ -1,0 +1,33 @@
+<wxs src="../../utils/format.wxs" module="fmt" />
+<wxs src="../../utils/image.wxs" module="img" />
+<view class="order-list-page">
+  <scroll-view scroll-x class="status-tabs">
+    <view class="tab-item {{status === '' ? 'active' : ''}}" bindtap="onStatusChange" data-status="">全部</view>
+    <view class="tab-item {{status === '0' ? 'active' : ''}}" bindtap="onStatusChange" data-status="0">申请中</view>
+    <view class="tab-item {{status === '1' ? 'active' : ''}}" bindtap="onStatusChange" data-status="1">待自提</view>
+    <view class="tab-item {{status === '2' ? 'active' : ''}}" bindtap="onStatusChange" data-status="2">已完成</view>
+    <view class="tab-item {{status === '3' ? 'active' : ''}}" bindtap="onStatusChange" data-status="3">已取消</view>
+    <view class="tab-item {{status === '4' ? 'active' : ''}}" bindtap="onStatusChange" data-status="4">已拒绝</view>
+  </scroll-view>
+
+  <view class="order-list">
+    <view class="order-card" wx:for="{{orders}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <view class="order-header">
+        <text class="order-no">{{item.orderNo}}</text>
+        <text class="tag tag-s{{item.status}}">{{fmt.orderStatusText(item.status)}}</text>
+      </view>
+      <view class="order-body">
+        <image class="order-cover" wx:if="{{item.bookImages}}" src="{{img.coverUrl(uploadsUrl, item.bookImages)}}" mode="aspectFill" />
+        <view class="order-info">
+          <view class="order-book">{{item.bookTitle}}</view>
+          <view class="order-meta">积分：{{item.pointsCost}}</view>
+          <view class="order-meta">{{fmt.formatTime(item.createTime)}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="load-more" wx:if="{{loading}}">加载中...</view>
+  <view class="load-more" wx:if="{{noMore && orders.length}}">没有更多了</view>
+  <view class="empty-text" wx:if="{{!loading && !orders.length}}">暂无订单</view>
+</view>

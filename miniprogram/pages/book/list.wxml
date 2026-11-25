@@ -1,0 +1,47 @@
+<wxs src="../../utils/image.wxs" module="img" />
+<view class="book-list-page">
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-mode" bindtap="switchSearchMode">{{searchModeLabel}}</view>
+    <input class="search-input" placeholder="{{searchPlaceholder}}" value="{{keyword}}" confirm-type="search" bindconfirm="onSearch" bindinput="onInputChange" />
+    <view class="search-btn" bindtap="onSearchTap">搜索</view>
+  </view>
+
+  <!-- 筛选条 -->
+  <view class="filter-bar">
+    <scroll-view scroll-x class="category-scroll">
+      <view class="cat-item {{categoryId === '' ? 'active' : ''}}" bindtap="onCategoryChange" data-id="">全部</view>
+      <view class="cat-item {{categoryId === item.id ? 'active' : ''}}" wx:for="{{categories}}" wx:key="id" bindtap="onCategoryChange" data-id="{{item.id}}">{{item.categoryName}}</view>
+    </scroll-view>
+    <view class="filter-toggles">
+      <view class="filter-toggle {{onlySchool ? 'active' : ''}}" bindtap="toggleSchoolFilter">仅看本校</view>
+      <view class="filter-toggle {{onlyPickup ? 'active' : ''}}" bindtap="togglePickupFilter">可自提</view>
+    </view>
+  </view>
+
+  <view class="book-list">
+    <view class="book-item" wx:for="{{books}}" wx:key="id" bindtap="goDetail" data-id="{{item.id}}">
+      <image src="{{img.coverUrl(uploadsUrl, item.images)}}" mode="aspectFill" class="book-cover" />
+      <view class="book-info">
+        <view class="book-title">{{item.title}}</view>
+        <view class="book-meta">{{item.author}} · {{item.categoryName}}</view>
+        <view class="book-meta">成色：{{item.conditionDesc}}</view>
+        <view class="book-bottom">
+          <view class="book-price">{{item.pointsValue}} 积分</view>
+          <view class="tag-row">
+            <view class="school-tag" wx:if="{{item.publisherSchool && item.publisherSchool === userSchool && item.canPickup === 1}}">本校急用</view>
+            <view class="pickup-tag" wx:elif="{{item.canPickup === 1}}">可自提</view>
+            <view class="school-label" wx:if="{{item.publisherSchool}}">{{item.publisherSchool}}</view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="load-more" wx:if="{{loading}}">加载中...</view>
+  <view class="load-more" wx:if="{{noMore && books.length}}">没有更多了</view>
+  <view class="empty-text" wx:if="{{!loading && !books.length}}">暂无图书</view>
+
+  <!-- 悬浮发布按钮 -->
+  <view class="fab-publish" bindtap="goPublish">+</view>
+</view>

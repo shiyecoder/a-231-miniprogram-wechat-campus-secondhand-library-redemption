@@ -1,0 +1,62 @@
+<wxs src="../../utils/format.wxs" module="fmt" />
+<wxs src="../../utils/image.wxs" module="img" />
+<view class="detail-page" wx:if="{{order}}">
+  <view class="status-banner status-{{order.status}}">{{fmt.orderStatusText(order.status)}}</view>
+  <view class="card">
+    <view class="book-row" wx:if="{{order.bookImages}}">
+      <image class="book-cover" src="{{img.coverUrl(uploadsUrl, order.bookImages)}}" mode="aspectFill" />
+      <view class="book-info">
+        <view class="book-title">{{order.bookTitle}}</view>
+        <view class="book-points">{{order.pointsCost}} 积分</view>
+      </view>
+    </view>
+    <view class="info-row" wx:if="{{!order.bookImages}}"><text class="label">图书</text><text>{{order.bookTitle}}</text></view>
+    <view class="info-row" wx:if="{{!order.bookImages}}"><text class="label">积分</text><text class="price">{{order.pointsCost}}</text></view>
+    <view class="info-row"><text class="label">订单号</text><text>{{order.orderNo}}</text></view>
+    <view class="info-row"><text class="label">兑换人</text><text>{{order.requesterName}}</text></view>
+    <view class="info-row"><text class="label">发布者</text><text>{{order.publisherName}}</text></view>
+    <view class="info-row"><text class="label">创建时间</text><text>{{fmt.formatTime(order.createTime)}}</text></view>
+    <view class="info-row" wx:if="{{order.completeTime}}"><text class="label">完成时间</text><text>{{fmt.formatTime(order.completeTime)}}</text></view>
+    <view class="info-row" wx:if="{{order.rejectReason}}"><text class="label">拒绝原因</text><text class="danger">{{order.rejectReason}}</text></view>
+    <view class="info-row" wx:if="{{order.cancelReason}}"><text class="label">取消原因</text><text class="danger">{{order.cancelReason}}</text></view>
+  </view>
+
+  <!-- 待自提时显示联系方式 -->
+  <view class="card" wx:if="{{order.status === 1}}">
+    <view class="card-title">联系方式（请尽快联系对方完成自提）</view>
+    <view class="info-row" wx:if="{{order.requesterPhone}}">
+      <text class="label">兑换人手机</text>
+      <text class="link" bindtap="copyPhone" data-phone="{{order.requesterPhone}}">{{order.requesterPhone}} 复制</text>
+    </view>
+    <view class="info-row" wx:if="{{order.publisherPhone}}">
+      <text class="label">发布者手机</text>
+      <text class="link" bindtap="copyPhone" data-phone="{{order.publisherPhone}}">{{order.publisherPhone}} 复制</text>
+    </view>
+  </view>
+
+  <!-- 操作日志 -->
+  <view class="card" wx:if="{{logs.length}}">
+    <view class="card-title">操作日志</view>
+    <view class="log-item" wx:for="{{logs}}" wx:key="id">
+      <view class="log-header">
+        <text class="log-op">{{item.operation}}</text>
+        <text class="log-time">{{fmt.formatTime(item.createTime)}}</text>
+      </view>
+      <view class="log-detail">{{item.operatorName}}：{{item.detail}}</view>
+    </view>
+  </view>
+
+  <!-- 操作按钮 - 发布者可同意/拒绝(申请中) 或 确认完成(待自提) -->
+  <view class="bottom-bar" wx:if="{{order.status === 0 || order.status === 1}}">
+    <!-- 我是发布者 -->
+    <block wx:if="{{currentUserId === order.publisherId && order.status === 0}}">
+      <button class="approve-btn" bindtap="handleApprove">同意</button>
+      <button class="reject-btn" bindtap="handleReject">拒绝</button>
+    </block>
+    <!-- 待自提：仅兑换者可确认完成 -->
+    <button class="complete-btn" wx:if="{{order.status === 1 && currentUserId === order.requesterId}}" bindtap="handleComplete">确认完成</button>
+    <!-- 申请中/待自提：申请人可取消 -->
+    <button class="cancel-btn" wx:if="{{currentUserId === order.requesterId && (order.status === 0 || order.status === 1)}}" bindtap="handleCancel">取消订单</button>
+  </view>
+</view>
+<view class="empty-text" wx:if="{{!loading && !order}}">订单不存在</view>

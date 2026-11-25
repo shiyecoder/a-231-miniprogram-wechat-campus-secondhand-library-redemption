@@ -1,0 +1,26 @@
+<view class="register-page">
+  <view class="header-bg">
+    <view class="header-title">创建账号</view>
+    <view class="header-desc">加入校园图书漂流平台</view>
+  </view>
+
+  <view class="form-card">
+    <view class="input-item">
+      <input class="input-field" placeholder="用户名" placeholder-class="placeholder" data-field="username" bindinput="onInput" />
+    </view>
+    <view class="input-item">
+      <input class="input-field" placeholder="密码" placeholder-class="placeholder" password data-field="password" bindinput="onInput" />
+    </view>
+    <view class="input-item">
+      <input class="input-field" placeholder="确认密码" placeholder-class="placeholder" password data-field="confirmPassword" bindinput="onInput" />
+    </view>
+    <view class="input-item">
+      <input class="input-field" placeholder="昵称" placeholder-class="placeholder" data-field="nickname" bindinput="onInput" />
+    </view>
+    <view class="input-item">
+      <input class="input-field" placeholder="手机号（选填）" placeholder-class="placeholder" type="number" data-field="phone" bindinput="onInput" />
+    </view>
+    <button class="btn-register btn-primary" bindtap="handleRegister" loading="{{loading}}">注 册</button>
+    <view class="footer-link" bindtap="goLogin">已有账号？返回登录</view>
+  </view>
+</view>
